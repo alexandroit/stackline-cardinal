@@ -12,6 +12,8 @@ var redeyeddir   =  path.join(nodeModules, 'redeyed')
 function javascriptFiles(root) {
   var files = []
   fs.readdirSync(root).forEach(function(name) {
+    // only the library's own sources: nested dependencies may use syntax newer than the bundled parser
+    if (name === 'node_modules') return
     var fullPath = path.join(root, name)
     var stat = fs.statSync(fullPath)
     if (stat.isDirectory()) files = files.concat(javascriptFiles(fullPath))
